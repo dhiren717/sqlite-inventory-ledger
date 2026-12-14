@@ -206,34 +206,43 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--database", default="inventory.db", help="SQLite database path")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("init", help="Create database tables")
-    sub.add_parser("demo", help="Create tables and add demonstration data")
+    init_command = sub.add_parser("init", help="Create database tables")
+    init_command.add_argument("--database", dest="database", default=argparse.SUPPRESS)
+    demo_command = sub.add_parser("demo", help="Create tables and add demonstration data")
+    demo_command.add_argument("--database", dest="database", default=argparse.SUPPRESS)
 
     product = sub.add_parser("product-add", help="Add or update a product")
+    product.add_argument("--database", dest="database", default=argparse.SUPPRESS)
     product.add_argument("--sku", required=True)
     product.add_argument("--name", required=True)
     product.add_argument("--price", required=True, type=float)
     product.add_argument("--stock", type=int, default=0)
     product.add_argument("--reorder-level", type=int, default=0)
 
-    sub.add_parser("product-list", help="List products")
+    product_list = sub.add_parser("product-list", help="List products")
+    product_list.add_argument("--database", dest="database", default=argparse.SUPPRESS)
 
     stock = sub.add_parser("stock-add", help="Increase product stock")
+    stock.add_argument("--database", dest="database", default=argparse.SUPPRESS)
     stock.add_argument("--sku", required=True)
     stock.add_argument("--quantity", required=True, type=int)
     stock.add_argument("--reason", default="stock received")
 
     customer = sub.add_parser("customer-add", help="Add a customer")
+    customer.add_argument("--database", dest="database", default=argparse.SUPPRESS)
     customer.add_argument("--name", required=True)
     customer.add_argument("--email")
     customer.add_argument("--phone")
 
     sale = sub.add_parser("sale", help="Record a completed sale")
+    sale.add_argument("--database", dest="database", default=argparse.SUPPRESS)
     sale.add_argument("--customer", required=True, type=int)
     sale.add_argument("--item", required=True, action="append", help="SKU:QUANTITY, for example LAPTOP-001:2")
 
-    sub.add_parser("low-stock", help="List products at their reorder level")
-    sub.add_parser("summary", help="Show business totals")
+    low_stock = sub.add_parser("low-stock", help="List products at their reorder level")
+    low_stock.add_argument("--database", dest="database", default=argparse.SUPPRESS)
+    summary = sub.add_parser("summary", help="Show business totals")
+    summary.add_argument("--database", dest="database", default=argparse.SUPPRESS)
     return parser
 
 
