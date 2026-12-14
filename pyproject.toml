@@ -1,0 +1,8 @@
+[project]
+name = "sqlite-inventory-ledger"
+version = "1.0.0"
+description = "A dependency-free SQLite inventory and sales ledger"
+requires-python = ">=3.10"
+
+[tool.unittest]
+start-directory = "tests"
